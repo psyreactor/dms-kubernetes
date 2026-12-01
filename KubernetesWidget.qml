@@ -7,6 +7,7 @@ import qs.Common
 import qs.Services
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 
 PluginComponent {
     id: root
@@ -47,7 +48,7 @@ PluginComponent {
     readonly property real minTooltipY: (root.isVertical && root.parentScreen && root.parentScreen.y > 0)
         ? (root.barThickness + root.barSpacing) : 0
 
-    // Bar tooltip via DankTooltip (own overlay PanelWindow, positioned outside the bar strip in
+    // Bar tooltip via DTooltip (own overlay PanelWindow, positioned outside the bar strip in
     // screen coordinates) so it never overlaps the pill — mirrors the native Vpn/DiskUsage widgets.
     function showBarTooltip(loader, anchorItem) {
         if (!root.parentScreen || root.popoutOpen)
@@ -206,7 +207,7 @@ PluginComponent {
         Row {
             spacing: Theme.spacingXS
 
-            DankSVGIcon {
+            DSVGIcon {
                 id: pillIcon
                 source: Qt.resolvedUrl("kubernetes.svg")
                 size: Theme.iconSize - 4
@@ -225,7 +226,7 @@ PluginComponent {
                 Loader {
                     id: tooltipLoader
                     active: false
-                    sourceComponent: DankTooltip {}
+                    sourceComponent: DTooltip {}
                 }
             }
 
@@ -250,7 +251,7 @@ PluginComponent {
                 anchors.centerIn: parent
                 spacing: 2
 
-                DankSVGIcon {
+                DSVGIcon {
                     id: pillIconVertical
                     source: Qt.resolvedUrl("kubernetes.svg")
                     size: 24
@@ -270,7 +271,7 @@ PluginComponent {
                     Loader {
                         id: tooltipLoaderVertical
                         active: false
-                        sourceComponent: DankTooltip {}
+                        sourceComponent: DTooltip {}
                     }
                 }
             }
@@ -335,7 +336,7 @@ PluginComponent {
             }
         }
 
-        DankRipple {
+        DRipple {
             id: ctxRipple
             anchors.fill: parent
             cornerRadius: ctxBg.topRAnim
@@ -351,7 +352,7 @@ PluginComponent {
             anchors.rightMargin: Theme.spacingM
             spacing: Theme.spacingM
 
-            DankIcon {
+            DIcon {
                 name: ctxRow.isCurrent ? "check_circle" : "radio_button_unchecked"
                 size: 18
                 color: ctxRow.isCurrent ? Theme.primary : Theme.surfaceVariantText
@@ -369,7 +370,7 @@ PluginComponent {
                 elide: Text.ElideRight
             }
 
-            DankIcon {
+            DIcon {
                 name: "swap_horiz"
                 size: 16
                 color: Theme.primary
@@ -505,7 +506,7 @@ PluginComponent {
                             anchors.verticalCenter: parent.verticalCenter
                             spacing: Theme.spacingM
 
-                            DankSVGIcon {
+                            DSVGIcon {
                                 source: Qt.resolvedUrl("kubernetes.svg")
                                 size: 32
                                 colorOverride: root.hasError ? Theme.error : Theme.primary
@@ -557,16 +558,16 @@ PluginComponent {
                             Behavior on scale { NumberAnimation { duration: 150; easing.type: Easing.OutBack } }
                             Behavior on color { ColorAnimation { duration: 150 } }
 
-                            DankRipple { id: refreshRipple; anchors.fill: parent; cornerRadius: Theme.cornerRadius; rippleColor: Theme.primary }
+                            DRipple { id: refreshRipple; anchors.fill: parent; cornerRadius: Theme.cornerRadius; rippleColor: Theme.primary }
 
-                            DankSpinner {
+                            DSpinner {
                                 size: 20
                                 color: Theme.primary
                                 anchors.centerIn: parent
                                 visible: root.loading
                             }
 
-                            DankIcon {
+                            DIcon {
                                 name: "refresh"
                                 size: 20
                                 color: Theme.primary
@@ -635,7 +636,7 @@ PluginComponent {
                                 width: parent.width
                                 spacing: Theme.spacingXS
 
-                                DankIcon {
+                                DIcon {
                                     name: "lan"
                                     size: 14
                                     color: Theme.surfaceText
@@ -665,7 +666,7 @@ PluginComponent {
                             // Context filter. Only worth its chrome once the list stops
                             // fitting on screen, so it stays out of the way for small
                             // kubeconfigs.
-                            DankTextField {
+                            DTextField {
                                 id: searchField
                                 width: parent.width
                                 height: 44
@@ -686,7 +687,7 @@ PluginComponent {
                                 onVisibleChanged: if (visible) focusGrabber.restart()
                                 Component.onCompleted: if (visible) focusGrabber.restart()
 
-                                // DankTextField emits this from its inner TextInput, which is
+                                // DTextField emits this from its inner TextInput, which is
                                 // where focus actually lives. Same self-healing approach the
                                 // lock screen uses to hold focus on its password field.
                                 onFocusStateChanged: hasFocus => {
@@ -735,7 +736,7 @@ PluginComponent {
                                     anchors.centerIn: parent
                                     spacing: Theme.spacingS
 
-                                    DankSpinner {
+                                    DSpinner {
                                         size: 18
                                         color: Theme.primary
                                         Layout.alignment: Qt.AlignVCenter
@@ -766,7 +767,7 @@ PluginComponent {
                                     anchors.centerIn: parent
                                     spacing: Theme.spacingS
 
-                                    DankIcon {
+                                    DIcon {
                                         name: "info"
                                         size: 18
                                         color: Theme.surfaceVariantText
@@ -863,7 +864,7 @@ PluginComponent {
                         anchors.centerIn: parent
                         spacing: Theme.spacingXS
 
-                        DankIcon { name: "info"; size: 16; color: Theme.primary }
+                        DIcon { name: "info"; size: 16; color: Theme.primary }
 
                         StyledText {
                             text: root.toastText
